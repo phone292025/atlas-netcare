@@ -1,6 +1,6 @@
 # Decision Log
 
-> **Last updated:** 2026-11-09
+> **Last updated:** 2026-11-22
 
 Small calls that affect other people but do not warrant a full ADR. One line each. Newest at the top.
 
@@ -10,6 +10,7 @@ Small calls that affect other people but do not warrant a full ADR. One line eac
 
 | Date | Decision | Made by | Affects |
 |---|---|---|---|
+| 2026-11-22 | **Q3 decided: the ticket lifecycle and SLA stay as built.** They were adopted from the proposal on 2026-08-28 because M4 needed an answer, and never confirmed. The project owner confirmed them: open, acknowledged, in progress, resolved, closed, with reopen from resolved, and SLA targets of 4, 24 and 72 hours. | Project owner | M4, M6, M8 |
 | 2026-11-09 | **The Network monitor is rebuilt around what needs somebody.** It showed access points only, six equal status tiles, one chart with clients and Mbps on one axis, and a list sorted by code; two offline access points were a number on a tile. It now shows campus activity (one chart per unit), the open incidents and who has them, the estate, and every device kind by room, with a panel per device that says where on its path the fault is. Its read model left Telemetry for a `Monitor` module, since it shows incidents beside readings. | Owner's review | Everyone |
 | 2026-11-06 | **Every browser test runs in Chromium, Firefox and Edge.** NFR-09 names all three, and only Chromium ran. Firefox's first run found a real 2 px overflow on the inspections screen at 375 px. | ChatGPT review | Everyone writing a screen |
 | 2026-11-06 | **Backups are proven, copied off the disk, and watched.** Each daily dump is restored into a scratch database and compared, copied to `ATLAS_BACKUP_COPY_DIR`, and recorded in `backups/status`; administrators are alarmed when one is late, failed or not copied. Production refuses to start without a copy folder unless `ATLAS_BACKUPS_ELSEWHERE=true`. | ChatGPT review | Whoever runs a server |

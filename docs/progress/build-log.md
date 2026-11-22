@@ -243,9 +243,9 @@ Access points have no equivalent status case: `ApStatus::Maintenance` means "tem
 | Routes | `engineer.tickets.*`, `assistant.tickets.*`, `tickets.transition`, `tickets.comments.store` |
 | Requirements | FR-206, FR-207, FR-208, FR-306, FR-307, FR-308 · part of FR-503 |
 | Tests | 51 feature tests across two classes |
-| Settled | **Q3** — adopted as proposed, *not* ratified by the team. See below. |
+| Settled | **Q3**, adopted as proposed. Confirmed as built on 2026-11-22. See below. |
 
-**Q3 was adopted, not agreed.** M4 could not be built without a lifecycle and the team has not met on it, so the documented proposal was implemented exactly as written. It is still cheap to overturn: the machine is one array in `TicketService::TRANSITIONS`, the targets are three lines in `config/atlas.php`. **Anyone who wants a different lifecycle should say so rather than assume it is now fixed.**
+**Q3 was adopted, then confirmed.** M4 could not be built without a lifecycle and the team never met on it, so the documented proposal was implemented exactly as written. The project owner confirmed it as built on 2026-11-22. A later change is still small: the machine is one array in `TicketService::TRANSITIONS`, the targets are three lines in `config/atlas.php`.
 
 **Hiding a button is not a rule.** Actions render from `nextStates()`, so the UI never offers an illegal move — but the refusal is in the service, and a hand-written POST is rejected too. Three questions, three places: the request validates shape, the Policy decides who, the service decides whether the move is legal at all.
 
@@ -323,7 +323,7 @@ These do not move when modules get built.
 
 | | Status |
 |---|---|
-| **Q3, the ticket lifecycle** | 🟠 Adopted as proposed and built in M4, and **never confirmed.** Confirm it or change it. The code is written to make either cheap. |
+| **Q3, the ticket lifecycle** | ✅ Adopted as proposed and built in M4 on 2026-08-28, and confirmed as built on 2026-11-22. Nothing here is outstanding. |
 
 ---
 

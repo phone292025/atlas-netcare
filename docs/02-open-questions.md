@@ -1,6 +1,6 @@
 # Open Questions
 
-> **Last updated:** 2026-11-01
+> **Last updated:** 2026-11-22
 
 Eleven things the approved proposal leaves undefined, or that building it exposed. Ten are settled. Each has a working assumption so nothing is blocked, but assumptions are not decisions: until a question is marked `Decided`, the code built on it is at risk of rework.
 
@@ -12,13 +12,13 @@ Eleven things the approved proposal leaves undefined, or that building it expose
 
 ## Summary
 
-> **Nine of these were built from their working assumption rather than agreed by the capstone team.** Nothing is blocked and every one is cheap to change, but "settled" below means *implemented*, not *ratified*. Q1 (the degraded thresholds) and Q3 (the ticket lifecycle) are the two most worth confirming, because the most code rests on them. Q6 is the one exception: it was put to the project lead and answered, on 2026-09-04.
+> **Eight of these were built from their working assumption rather than agreed by the capstone team.** Nothing is blocked and every one is cheap to change, but "settled" below means *implemented*, not *ratified*. Q1 (the degraded thresholds) is the one most worth confirming, because the most code rests on it. Q6 and Q3 are the exceptions: Q6 was put to the project lead and answered on 2026-09-04, and the project owner confirmed Q3 as built on 2026-11-22.
 
 | # | Question | Status | Built in | Where to change it |
 |---|---|---|---|---|
 | [Q1](#q1) | What counts as a degraded access point? | ✅ Settled | M5 | `config/atlas.php` → `thresholds` |
 | [Q2](#q2) | Is the checklist fixed or admin-editable? | ✅ Settled | M3 | `ChecklistService` |
-| [Q3](#q3) | What is the full ticket lifecycle and SLA? | ✅ Settled | M4 | `TicketService::TRANSITIONS`, `config/atlas.php` → `sla_hours` |
+| [Q3](#q3) | What is the full ticket lifecycle and SLA? | ✅ Decided | M4 | `TicketService::TRANSITIONS`, `config/atlas.php` → `sla_hours` |
 | [Q4](#q4) | Are shifts recurring or assigned individually? | ✅ Settled | M6 | `ShiftService::generateWeek()` |
 | [Q5](#q5) | How does an alarm reach an assistant? | ✅ Settled | M6 | `AlarmService` |
 | [Q6](#q6) | Who creates user accounts? | ✅ Decided | M1 | `EnsurePasswordIsChanged` middleware |
@@ -71,9 +71,9 @@ A fixed list is one table and one seeder. An editable list is two tables and a C
 <a id="q3"></a>
 ## Q3 — What is the full ticket lifecycle, and is there an SLA?
 
-**Status:** ✅ `Settled` — the proposal below was adopted and built in M4 on 2026-08-28 · **Blocks:** nothing further
+**Status:** ✅ **`Decided`** 2026-11-22 · **Built in:** M4, on 2026-08-28 · **Blocks:** nothing further
 
-> **Adopted rather than ratified.** The team never met on this, and M4 could not be built without an answer, so the proposal below was implemented exactly as written. **If the team wants a different lifecycle, say so — it is still cheap to change.** The state machine is one array in `TicketService::TRANSITIONS`, the SLA hours are three lines in `config/atlas.php`, and both are covered by tests that will tell you immediately what breaks.
+> **Confirmed on 2026-11-22.** The team never met on this, and M4 could not be built without an answer, so the proposal below was implemented exactly as written and ran as an assumption for three months. The project owner then confirmed the lifecycle and SLA as built. A later change is still small: the state machine is one array in `TicketService::TRANSITIONS`, the SLA hours are three lines in `config/atlas.php`, and tests cover both.
 >
 > The two questions this section left open are answered by its own transition table: closing is "Reporter or engineer", so an engineer may close their own resolution — with the reporter able to reopen, which is what makes that safe. SLA was kept, per the recommendation below.
 

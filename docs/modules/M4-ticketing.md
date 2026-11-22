@@ -52,7 +52,7 @@ On the raise form the room comes first, then the machine. Under the two selects 
 
 ## Open questions
 
-- ✅ [Q3](../02-open-questions.md) — **settled 2026-08-28.** The proposed lifecycle and SLA were adopted as written and built. The team never met on it, so this was adopted rather than ratified: **if a different lifecycle is wanted, the state machine is one array in `TicketService::TRANSITIONS` and the SLA is three lines in `config/atlas.php`.**
+- ✅ [Q3](../02-open-questions.md) — **decided 2026-11-22.** The proposed lifecycle and SLA were adopted as written and built on 2026-08-28, and the project owner confirmed them as built on 2026-11-22. A later change is still small: the state machine is one array in `TicketService::TRANSITIONS` and the SLA is three lines in `config/atlas.php`.
 
 ## Definition of done
 
