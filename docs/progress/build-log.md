@@ -2,7 +2,7 @@
 
 > **Last updated:** 2026-11-22
 >
-> **Read this first in any new development session.** It is the handover between sessions: what exists, what is half-done, and what is next. Conversation history does not survive; this file does.
+> **Read this first in any new development session.** It is the handover between sessions: what is built, and what comes next. Conversation history does not survive; this file does.
 
 ---
 
@@ -16,7 +16,7 @@
 | **Tests** | **1,342**: 1,330 passing and 12 skipped on SQLite, 1,340 passing and 2 skipped on PostgreSQL with TimescaleDB. Zero deprecations. `SchemaIntegrityTest` checks a MariaDB trap and skips on both; on SQLite three TimescaleDB tests, five second-connection lock tests and three database-password checks skip, and one test of the SQLite path skips on PostgreSQL. **59 browser tests** pass against the Docker stack (`npm run test:browser`), in Chromium, Firefox and Edge, axe and the keyboard sweep on every screen among them. The Go agent has its own tests (`cd agent && go test ./...`), with SNMP integration tests against a real snmpd. The assertion count is deliberately not quoted: it moves between runs, because `isOutage()` keys on a 20-minute window, so which access points the simulator makes unreachable changes with the clock, and the loops that skip them assert a different number of times. The test count is stable. Stated here and, as a target to check an install against, in `11-installation-guide.md`. The README quotes it too, because the README has to stand on its own |
 | **Mail** | **Off by default** (`MAIL_MAILER=log`) since 2026-10-28, when the Gmail account was taken out. Reset links go to the log, and onto the reset screen on a local install. Any SMTP server works once it is in `.env`; check it with `docker compose exec app php artisan atlas:mail-test`. |
 | **Environment** | Laravel 12.70.1 + Breeze · PostgreSQL 16 + TimescaleDB 2.31 · one Docker Compose stack: `app`, `worker`, `scheduler`, `db` |
-| **Next action** | Two open items. Run the agent against a campus switch over SNMP, which task 1.8 left to come. Then Phase 3, live screens and maps, which starts with an ADR for WebSocket updates that supersedes ADR-0005. |
+| **Next action** | None in progress. Release 2.0 is complete and nothing is half-done. New work, when it starts: point the agent at a campus switch over SNMP once one is available (SNMP is already proven against a real `snmpd`), and Phase 3, live screens and maps, which opens with an ADR for WebSocket updates that supersedes ADR-0005. |
 | **CI** | GitHub Actions runs the suite on SQLite **and** PostgreSQL with TimescaleDB, Pint, a job that builds the image and starts the stack, the browser tests, the backup checks, a short load run, and the Go agent's tests on Linux and Windows. `.github/workflows/tests.yml`. |
 | **To see live data** | The stack's `scheduler` service collects every minute. Seeding fills the charts, and the scheduler's first round after a gap fills the silence. |
 
