@@ -1,6 +1,6 @@
 # Build Log
 
-> **Last updated:** 2026-11-01
+> **Last updated:** 2026-11-22
 >
 > **Read this first in any new development session.** It is the handover between sessions: what exists, what is half-done, and what is next. Conversation history does not survive; this file does.
 
@@ -10,14 +10,14 @@
 
 | | |
 |---|---|
-| **Phase** | 2.0, Phase 0 done, Phase 1 up to task 1.6: network devices, probe agents and the ingest API, readings in a TimescaleDB hypertable, the simulator as a virtual agent, and the agent heartbeat. See `docs/roadmap.md` |
-| **Last session** | 2026-11-01: the docs in `docs/` brought in line with the 2.0 code. Before that, 2026-10-29: roadmap task 1.6, the agent heartbeat |
-| **Modules done** | **7 of 7** — M1 identity · M2 assets · M3 inspections · M4 ticketing · M5 telemetry · M6 shifts and alarms · M7 predictive risk and reports |
+| **Phase** | Release 2.0 is built: Phases 0, 1 and 2 of `docs/roadmap.md` are done. That is the Docker stack on PostgreSQL with TimescaleDB, real telemetry from the Go probe agent (tried on a home network on 2026-11-01), and incidents with on-call alerts in the app, by email and by Telegram. Phases 3 and 4 are the next releases |
+| **Last session** | 2026-11-09: the Network monitor rebuilt around open incidents and who has them, then review fixes and the README and docs brought in line. Before that, 2026-11-02 to 11-07: hardening after two reviews, among them backups that are restored and copied off the disk, SNMPv3 in the agent, alerts labelled as repeats, the load runs, and the browser tests in Firefox and Edge |
+| **Modules done** | **8 of 8**: M1 identity · M2 assets · M3 inspections · M4 ticketing · M5 telemetry · M6 shifts and alarms · M7 predictive risk and reports · M8 incidents, added in 2.0 |
 | **Tests** | **1,342**: 1,330 passing and 12 skipped on SQLite, 1,340 passing and 2 skipped on PostgreSQL with TimescaleDB. Zero deprecations. `SchemaIntegrityTest` checks a MariaDB trap and skips on both; on SQLite three TimescaleDB tests, five second-connection lock tests and three database-password checks skip, and one test of the SQLite path skips on PostgreSQL. **59 browser tests** pass against the Docker stack (`npm run test:browser`), in Chromium, Firefox and Edge, axe and the keyboard sweep on every screen among them. The Go agent has its own tests (`cd agent && go test ./...`), with SNMP integration tests against a real snmpd. The assertion count is deliberately not quoted: it moves between runs, because `isOutage()` keys on a 20-minute window, so which access points the simulator makes unreachable changes with the clock, and the loops that skip them assert a different number of times. The test count is stable. Stated here and, as a target to check an install against, in `11-installation-guide.md`. The README quotes it too, because the README has to stand on its own |
 | **Mail** | **Off by default** (`MAIL_MAILER=log`) since 2026-10-28, when the Gmail account was taken out. Reset links go to the log, and onto the reset screen on a local install. Any SMTP server works once it is in `.env`; check it with `docker compose exec app php artisan atlas:mail-test`. |
 | **Environment** | Laravel 12.70.1 + Breeze · PostgreSQL 16 + TimescaleDB 2.31 · one Docker Compose stack: `app`, `worker`, `scheduler`, `db` |
-| **Next action** | Roadmap task 1.7, the Go agent, then running it against a home network (1.8). |
-| **CI** | GitHub Actions runs the suite on SQLite **and** PostgreSQL with TimescaleDB, Pint, a job that builds the image and starts the stack, and the browser tests. `.github/workflows/tests.yml`. |
+| **Next action** | Two open items. Run the agent against a campus switch over SNMP, which task 1.8 left to come. Then Phase 3, live screens and maps, which starts with an ADR for WebSocket updates that supersedes ADR-0005. |
+| **CI** | GitHub Actions runs the suite on SQLite **and** PostgreSQL with TimescaleDB, Pint, a job that builds the image and starts the stack, the browser tests, the backup checks, a short load run, and the Go agent's tests on Linux and Windows. `.github/workflows/tests.yml`. |
 | **To see live data** | The stack's `scheduler` service collects every minute. Seeding fills the charts, and the scheduler's first round after a gap fills the silence. |
 
 ---
