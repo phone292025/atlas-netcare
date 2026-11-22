@@ -38,7 +38,7 @@ Pinned versions, verified in the installed lock file. Do not upgrade any of thes
 | **Alpine.js** | 3.16 | Dropdowns, modals, the mobile drawer, the poll timer. No plugins installed. |
 | **Chart.js** | via `window.Chart` | Wired in `resources/js/app.js` with shared defaults |
 | **Database** | PostgreSQL 16 + TimescaleDB 2.31.0 | `DB_CONNECTION=pgsql`, the `db` service in `compose.yaml` (ADR-0011). What differs from MariaDB, which Atlas ran on until 2026-10-22, is in `docs/04-database.md`. |
-| **Runtime** | Docker Compose | `app`, `worker` and `scheduler` from one image, plus `db` (ADR-0012). The app container caches its config, so **never run the tests inside it**: they would wipe the real database. |
+| **Runtime** | Docker Compose | `app`, `worker` and `scheduler` from one image, plus `db` (ADR-0012) and `backup`, which `.env.example` turns on. The app container caches its config, so **never run the tests inside it**: they would wipe the real database. |
 | **Node** | 24 | Builds the front end, and runs the browser tests. |
 | **Playwright** | 1.64.1 | Browser tests only, in `tests/Browser/` (ADR-0015). |
 

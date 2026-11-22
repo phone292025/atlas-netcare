@@ -11,11 +11,11 @@
 | | |
 |---|---|
 | **Phase** | Release 2.0 is built: Phases 0, 1 and 2 of `docs/roadmap.md` are done. That is the Docker stack on PostgreSQL with TimescaleDB, real telemetry from the Go probe agent (tried on a home network on 2026-11-01), and incidents with on-call alerts in the app, by email and by Telegram. Phases 3 and 4 are the next releases |
-| **Last session** | 2026-11-09: the Network monitor rebuilt around open incidents and who has them, then review fixes and the README and docs brought in line. Before that, 2026-11-02 to 11-07: hardening after two reviews, among them backups that are restored and copied off the disk, SNMPv3 in the agent, alerts labelled as repeats, the load runs, and the browser tests in Firefox and Edge |
+| **Last session** | 2026-11-09: the Network monitor rebuilt around open incidents and who has them, then review fixes and the README and docs brought in line. Before that, 2026-11-02 to 11-07: fixes from several reviews, among them backups that are restored and copied off the disk, SNMPv3 in the agent, alerts labelled as repeats, the load runs, and the browser tests in Firefox and Edge |
 | **Modules done** | **8 of 8**: M1 identity · M2 assets · M3 inspections · M4 ticketing · M5 telemetry · M6 shifts and alarms · M7 predictive risk and reports · M8 incidents, added in 2.0 |
 | **Tests** | **1,342**: 1,330 passing and 12 skipped on SQLite, 1,340 passing and 2 skipped on PostgreSQL with TimescaleDB. Zero deprecations. `SchemaIntegrityTest` checks a MariaDB trap and skips on both; on SQLite three TimescaleDB tests, five second-connection lock tests and three database-password checks skip, and one test of the SQLite path skips on PostgreSQL. **59 browser tests** pass against the Docker stack (`npm run test:browser`), in Chromium, Firefox and Edge, axe and the keyboard sweep on every screen among them. The Go agent has its own tests (`cd agent && go test ./...`), with SNMP integration tests against a real snmpd. The assertion count is deliberately not quoted: it moves between runs, because `isOutage()` keys on a 20-minute window, so which access points the simulator makes unreachable changes with the clock, and the loops that skip them assert a different number of times. The test count is stable. Stated here and, as a target to check an install against, in `11-installation-guide.md`. The README quotes it too, because the README has to stand on its own |
 | **Mail** | **Off by default** (`MAIL_MAILER=log`) since 2026-10-28, when the Gmail account was taken out. Reset links go to the log, and onto the reset screen on a local install. Any SMTP server works once it is in `.env`; check it with `docker compose exec app php artisan atlas:mail-test`. |
-| **Environment** | Laravel 12.70.1 + Breeze · PostgreSQL 16 + TimescaleDB 2.31 · one Docker Compose stack: `app`, `worker`, `scheduler`, `db` |
+| **Environment** | Laravel 12.70.1 + Breeze · PostgreSQL 16 + TimescaleDB 2.31 · one Docker Compose stack: `app`, `worker`, `scheduler`, `db`, and `backup`, which `.env.example` turns on |
 | **Next action** | None in progress. Release 2.0 is complete and nothing is half-done. New work, when it starts: point the agent at a campus switch over SNMP once one is available (SNMP is already proven against a real `snmpd`), and Phase 3, live screens and maps, which opens with an ADR for WebSocket updates that supersedes ADR-0005. |
 | **CI** | GitHub Actions runs the suite on SQLite **and** PostgreSQL with TimescaleDB, Pint, a job that builds the image and starts the stack, the browser tests, the backup checks, a short load run, and the Go agent's tests on Linux and Windows. `.github/workflows/tests.yml`. |
 | **To see live data** | The stack's `scheduler` service collects every minute. Seeding fills the charts, and the scheduler's first round after a gap fills the silence. |
@@ -190,6 +190,7 @@ A module is not done until every box in the definition of done in [../modules/RE
 | [M5 — Telemetry and AP dashboard](../modules/M5-telemetry-and-dashboard.md) | B | 2–3 | ✅ **Done 2026-08-28** |
 | [M6 — Shifts, roster and alarms](../modules/M6-shifts-and-alarms.md) | A | 3 | ✅ **Done 2026-08-29** |
 | [M7 — Predictive risk and reports](../modules/M7-predictive-and-reports.md) | B | 4 | ✅ **Built 2026-08-30.** Scoring, ranking, preventive tickets and five reports. |
+| [M8 — Incidents and on-call](../modules/M8-incidents.md) | 2.0 | Phase 2 | ✅ **Built 2026-11-01.** Incidents from detection rules, grouping by parent device, one ticket per incident, on-call from the roster, alerts in the app, by email and by Telegram. |
 
 ### What M1 delivered
 
@@ -328,11 +329,11 @@ These do not move when modules get built.
 
 ## Environment on the development machine
 
-**Re-verified 2026-11-01.** The app runs in Docker. PHP, Composer and Node on the host run the test suite, Pint and the front-end build.
+**Re-verified 2026-11-22.** The app runs in Docker. PHP, Composer and Node on the host run the test suite, Pint and the front-end build.
 
 | Tool | Status | Notes |
 |---|---|---|
-| Docker | ✅ Engine 29.4.1, Compose 5.1.3 | Docker Desktop on WSL 2. Runs `app`, `worker`, `scheduler` and `db`, and the browser tests' own stack. |
+| Docker | ✅ Engine 29.4.1, Compose 5.1.3 | Docker Desktop on WSL 2. Runs `app`, `worker`, `scheduler`, `db` and `backup`, and the browser tests' own stack. |
 | PostgreSQL | ✅ 16 with TimescaleDB 2.31.0 | The `db` service, image `timescale/timescaledb:2.31.0-pg16`. Not installed on the host. |
 | PHP | ✅ 8.2.12 | XAMPP, at `C:\xampp\php\php.exe`, with `pdo_pgsql` and `pdo_sqlite` enabled. Runs the suite; the image has PHP 8.3. |
 | Node | ✅ 24.15.0 | For Vite and Playwright |
@@ -351,7 +352,7 @@ MariaDB in XAMPP was the database until 2026-10-22, when Atlas moved to PostgreS
 
 ## Session log
 
-Oldest first — append new entries at the end. One entry per development session: what was done, what was decided, what is next.
+The 1.0 sessions from Stage 0 to M1, oldest first, as they were written at the time. The log stops at M1. Later 1.0 sessions are the dated sections at the top of this file, and the 2.0 work is recorded task by task in `docs/roadmap.md` and in the commit messages.
 
 ### 2026-08-27 — Stage 0
 
