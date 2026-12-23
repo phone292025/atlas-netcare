@@ -2,6 +2,10 @@
 
 Campus network monitoring and IT operations portal. It began as a university capstone project and is now being upgraded to 2.0, which watches a real network instead of a simulated one.
 
+[![Tour of Atlas NetCare in 24 steps. A Student IT Assistant signs in, checks in for a shift, handles a failed switch, inspects a lab and raises a ticket. A Network Engineer uses the dashboard, ticket queue, access points, traffic and maintenance pages. A System Administrator uses reports, users, the roster, assets, probe agents, checklists, the audit log, search, alerts and themes.](.github/media/atlas-netcare-walkthrough.webp)](.github/media/atlas-netcare-walkthrough.mp4)
+
+*Recorded from the real app on its demonstration data. Click it for the full-size video.*
+
 ---
 
 ## What it does
